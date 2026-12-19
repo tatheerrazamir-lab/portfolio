@@ -82,10 +82,18 @@
     .stat h3{font-size:2.6rem;font-weight:800;letter-spacing:-1.5px}
     .stat p{color:var(--muted);font-size:.95rem;margin:0}
 
-    .skills{display:flex;flex-wrap:wrap;gap:14px}
-    .skill{padding:14px 24px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-weight:500;font-size:.98rem;
-      transition:transform .35s var(--ease),border-color .3s,background .3s,color .3s}
-    .skill:hover{transform:translateY(-4px);border-color:var(--text);background:var(--text);color:#fff}
+    .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;perspective:1200px}
+    .skill{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:160px;padding:24px;border-radius:24px;
+      background:var(--surface);border:1px solid var(--border);
+      box-shadow:0 2px 0 rgba(0,0,0,.03),0 18px 40px -14px rgba(0,0,0,.2);
+      transform-style:preserve-3d;will-change:transform;cursor:default;
+      transition:transform .25s var(--ease),box-shadow .35s,background .3s,color .3s}
+    .skill::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+      background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,0) 45%);transform:translateZ(1px)}
+    .skill-idx{font-size:.75rem;font-weight:700;letter-spacing:2px;color:var(--muted);transform:translateZ(30px)}
+    .skill-name{font-size:1.25rem;font-weight:700;letter-spacing:-.4px;line-height:1.25;transform:translateZ(45px)}
+    .skill:hover{background:var(--text);color:#fff;box-shadow:0 34px 60px -18px rgba(0,0,0,.45)}
+    .skill:hover .skill-idx{color:#9a9a9f}
 
     .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
     .project{background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);
@@ -347,79 +355,31 @@
        ========================================================== */
     /*CONTENT_START*/
     const CONTENT = {
-  "name": "Your Name",
-  "firstName": "Your",
-  "lastName": "Name",
-  "photo": "photo.png",
-  "available": "Available for freelance work",
-  "tagline": "A web developer who turns ideas into fast, clean and beautiful digital experiences.",
-  "email": "your.email@example.com",
-  "github": "https://github.com/tatheerrazamir-lab",
-  "linkedin": "https://linkedin.com/in/your-username",
-  "about": [
-    "I am a professional Graphic Designer with 6 years of experience creating brand identities, print and social media designs, and visual content that helps businesses stand out. For the last 2 years, I have also worked as a UI/UX Designer, designing user-friendly interfaces and smooth digital experiences. I use AI tools in my workflow to work faster and explore more creative ideas, while keeping every design clean, purposeful and tailored to the client's goals.",
-    "I enjoy turning complex ideas into simple, memorable visuals. Whether it is a logo, a website, a mobile app, or a social media campaign, I focus on clarity, consistency and a strong visual identity. My goal is to help every client look professional and connect with their audience."
-  ],
-  "stats": [
-    {
-      "value": "10+",
-      "label": "Projects done"
-    },
-    {
-      "value": "2+",
-      "label": "Years learning"
-    },
-    {
-      "value": "100%",
-      "label": "Client focus"
-    }
-  ],
-  "skills": [
-    "Graphic Design",
-    "Brand Identity",
-    "Logo Design",
-    "UI Design",
-    "UX Research",
-    "Figma",
-    "Adobe Photoshop",
-    "Adobe Illustrator",
-    "Social Media Design",
-    "AI-Powered Design"
-  ],
-  "projects": [
-    {
-      "title": "Project One",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "HTML",
-        "CSS",
-        "JS"
+      "name": "Your Name",
+      "firstName": "Your",
+      "lastName": "Name",
+      "photo": "photo.png",
+      "available": "Available for freelance work",
+      "tagline": "A web developer who turns ideas into fast, clean and beautiful digital experiences.",
+      "email": "your.email@example.com",
+      "github": "https://github.com/tatheerrazamir-lab",
+      "linkedin": "https://linkedin.com/in/your-username",
+      "about": [
+        "I am a passionate web developer who loves building modern, responsive websites. I focus on clean code, smooth user experience and pixel-perfect design.",
+        "Write a short introduction about your journey, your education and the kind of projects you enjoy."
       ],
-      "link": "#",
-      "image": ""
-    },
-    {
-      "title": "Project Two",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "React",
-        "Tailwind"
+      "stats": [
+        { "value": "10+", "label": "Projects done" },
+        { "value": "2+", "label": "Years learning" },
+        { "value": "100%", "label": "Client focus" }
       ],
-      "link": "#",
-      "image": ""
-    },
-    {
-      "title": "Project Three",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "Landing Page",
-        "Responsive"
-      ],
-      "link": "#",
-      "image": ""
-    }
-  ]
-};
+      "skills": ["HTML5", "CSS3", "JavaScript", "React", "Responsive Design", "Git & GitHub", "Figma", "UI/UX"],
+      "projects": [
+        { "title": "Project One", "description": "A short description of what this project does and the problem it solves.", "tags": ["HTML", "CSS", "JS"], "link": "#", "image": "" },
+        { "title": "Project Two", "description": "A short description of what this project does and the problem it solves.", "tags": ["React", "Tailwind"], "link": "#", "image": "" },
+        { "title": "Project Three", "description": "A short description of what this project does and the problem it solves.", "tags": ["Landing Page", "Responsive"], "link": "#", "image": "" }
+      ]
+    };
     /*CONTENT_END*/
 
     // Dashboard ka password (ise zaroor badal dein)
@@ -513,11 +473,17 @@
       });
 
       el('skillsList').innerHTML = '';
-      d.skills.forEach(s => {
-        const chip = document.createElement('div');
-        chip.className = 'skill';
-        chip.textContent = s;
-        el('skillsList').appendChild(chip);
+      d.skills.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'skill';
+        const idx = document.createElement('span');
+        idx.className = 'skill-idx';
+        idx.textContent = String(i + 1).padStart(2, '0');
+        const name = document.createElement('span');
+        name.className = 'skill-name';
+        name.textContent = s;
+        card.append(idx, name);
+        el('skillsList').appendChild(card);
       });
 
       el('marquee').innerHTML = '';
@@ -956,6 +922,24 @@
     /* ---------- INIT ---------- */
     window.addEventListener('scroll', () => el('nav').classList.toggle('scrolled', scrollY > 20));
     renderSite(getData());
+
+    const skillsEl = el('skillsList');
+    skillsEl.addEventListener('mousemove', e => {
+      const card = e.target.closest('.skill');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `rotateX(${(-y * 22).toFixed(2)}deg) rotateY(${(x * 22).toFixed(2)}deg) translateY(-8px)`;
+    });
+    skillsEl.addEventListener('mouseover', e => {
+      const card = e.target.closest('.skill');
+      skillsEl.querySelectorAll('.skill').forEach(s => { if (s !== card) s.style.transform = ''; });
+    });
+    skillsEl.addEventListener('mouseleave', () => {
+      skillsEl.querySelectorAll('.skill').forEach(s => { s.style.transform = ''; });
+    });
+
     if (location.hash === '#admin') openAdmin();
   </script>
 </body>
