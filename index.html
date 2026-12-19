@@ -26,7 +26,8 @@
       background:rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
       border:1px solid var(--border);border-radius:999px;transition:box-shadow .3s}
     nav.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
-    .logo{font-weight:800;font-size:1.05rem;letter-spacing:-.4px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.4px}
+    .logo-img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--border);background:var(--surface)}
     .logo span{color:var(--muted)}
     .nav-links{display:flex;gap:30px;list-style:none}
     .nav-links a{font-size:.9rem;color:var(--muted);transition:color .2s}
@@ -246,7 +247,7 @@
 
   <!-- ================= PUBLIC SITE ================= -->
   <nav id="nav">
-    <a href="#" class="logo"><span id="logoFirst"></span><span>.</span><span id="logoLast"></span></a>
+    <a href="#" class="logo"><img id="logoImg" class="logo-img" alt="Logo" hidden /><span id="logoText"><span id="logoFirst"></span><span>.</span><span id="logoLast"></span></span></a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -367,86 +368,35 @@
        ========================================================== */
     /*CONTENT_START*/
     const CONTENT = {
-  "name": "Tatheer Raza",
-  "firstName": "Tatheer ",
-  "lastName": "Raza",
-  "photo": "photo.png",
-  "available": "Available for freelance work",
-  "tagline": "Graphic Designer and UI/UX Designer who turns ideas into bold, clean and purposeful visual experiences.",
-  "email": "tatheerrazamir@gmail.com",
-  "github": "https://github.com/tatheerrazamir-lab",
-  "linkedin": "",
-  "about": [
-    "I am a passionate web developer who loves building modern, responsive websites. I focus on clean code, smooth user experience and pixel-perfect design.",
-    "Write a short introduction about your journey, your education and the kind of projects you enjoy."
-  ],
-  "stats": [
-    {
-      "value": "10+",
-      "label": "Projects done"
-    },
-    {
-      "value": "2+",
-      "label": "Years learning"
-    },
-    {
-      "value": "100%",
-      "label": "Client focus"
-    }
-  ],
-  "skills": [
-    "Graphic Design",
-    "Brand Identity",
-    "Logo Design",
-    "UI Design",
-    "UX Research",
-    "Figma",
-    "Adobe Photoshop",
-    "Adobe Illustrator",
-    "Social Media Design",
-    "AI-Powered Design",
-    "Web Designing With Ai",
-    "MS Word",
-    "MicroSoft Exal",
-    "Microsoft Powerpoint"
-  ],
-  "projects": [
-    {
-      "title": "Project One",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "HTML",
-        "CSS",
-        "JS"
+      "name": "Your Name",
+      "firstName": "Your",
+      "lastName": "Name",
+      "photo": "photo.png",
+      "logo": "photo.png",
+      "available": "Available for freelance work",
+      "tagline": "A web developer who turns ideas into fast, clean and beautiful digital experiences.",
+      "email": "your.email@example.com",
+      "github": "https://github.com/tatheerrazamir-lab",
+      "linkedin": "https://linkedin.com/in/your-username",
+      "whatsapp": "",
+      "youtube": "",
+      "facebook": "",
+      "about": [
+        "I am a passionate web developer who loves building modern, responsive websites. I focus on clean code, smooth user experience and pixel-perfect design.",
+        "Write a short introduction about your journey, your education and the kind of projects you enjoy."
       ],
-      "link": "#",
-      "image": ""
-    },
-    {
-      "title": "Project Two",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "React",
-        "Tailwind"
+      "stats": [
+        { "value": "10+", "label": "Projects done" },
+        { "value": "2+", "label": "Years learning" },
+        { "value": "100%", "label": "Client focus" }
       ],
-      "link": "#",
-      "image": ""
-    },
-    {
-      "title": "Project Three",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "Landing Page",
-        "Responsive"
-      ],
-      "link": "#",
-      "image": ""
-    }
-  ],
-  "whatsapp": "https://wa.me/message/KYQ5UOQSONN6F1",
-  "youtube": "https://youtube.com/@computerword_110?si=Wyr_7A367ACz_ODS",
-  "facebook": "https://www.facebook.com/share/18tDgBTXXU/"
-};
+      "skills": ["HTML5", "CSS3", "JavaScript", "React", "Responsive Design", "Git & GitHub", "Figma", "UI/UX"],
+      "projects": [
+        { "title": "Project One", "description": "A short description of what this project does and the problem it solves.", "tags": ["HTML", "CSS", "JS"], "link": "#", "image": "" },
+        { "title": "Project Two", "description": "A short description of what this project does and the problem it solves.", "tags": ["React", "Tailwind"], "link": "#", "image": "" },
+        { "title": "Project Three", "description": "A short description of what this project does and the problem it solves.", "tags": ["Landing Page", "Responsive"], "link": "#", "image": "" }
+      ]
+    };
     /*CONTENT_END*/
 
     // Dashboard ka password (ise zaroor badal dein)
@@ -512,6 +462,14 @@
 
     /* ---------- PUBLIC SITE RENDER ---------- */
     function renderSite(d) {
+      if (d.logo) {
+        el('logoImg').src = d.logo;
+        el('logoImg').hidden = false;
+        el('logoText').hidden = true;
+      } else {
+        el('logoImg').hidden = true;
+        el('logoText').hidden = false;
+      }
       el('logoFirst').textContent = d.firstName || '';
       el('logoLast').textContent = d.lastName || '';
       el('heroName').textContent = d.name;
@@ -668,6 +626,19 @@
               ${F('Logo: akhri naam', 'lastName', d.lastName)}
             </div>
             ${F('Tagline', 'tagline', d.tagline, { area: 1, rows: 2 })}
+            <div class="item">
+              <div class="item-head"><strong>Navbar logo (chhota icon)</strong></div>
+              <div class="row" style="align-items:center;gap:18px">
+                <div class="thumb-prev" style="width:72px;height:72px;border-radius:50%;flex-shrink:0">
+                  ${d.logo ? `<img src="${esc(d.logo)}" alt="" style="object-fit:cover" />` : `<span>${esc(initialsOf(d.name))}</span>`}
+                </div>
+                <label class="btn btn-outline btn-sm">Logo chunein
+                  <input type="file" accept="image/*" hidden data-action="logo" />
+                </label>
+                ${d.logo ? `<button class="btn btn-outline btn-sm" data-action="clear-logo">Logo hatayein</button>` : ''}
+              </div>
+              <p class="sub">Nayi logo upload karne par purani logo khud replace ho jaati hai.</p>
+            </div>
           </div>
         </div>
 
@@ -877,6 +848,7 @@
         };
 
         if (work.photo && work.photo.startsWith('data:')) work.photo = await uploadImg(work.photo, 'photo');
+        if (work.logo && work.logo.startsWith('data:')) work.logo = await uploadImg(work.logo, 'logo');
         for (let i = 0; i < work.projects.length; i++) {
           const p = work.projects[i];
           if (p.image && p.image.startsWith('data:')) p.image = await uploadImg(p.image, 'project-' + (i + 1));
@@ -942,6 +914,7 @@
         case 'up-project':    return mutate(() => { if (i > 0) [draft.projects[i - 1], draft.projects[i]] = [draft.projects[i], draft.projects[i - 1]]; });
         case 'down-project':  return mutate(() => { if (i < draft.projects.length - 1) [draft.projects[i + 1], draft.projects[i]] = [draft.projects[i], draft.projects[i + 1]]; });
         case 'clear-project-image': return mutate(() => { draft.projects[i].image = ''; });
+        case 'clear-logo': return mutate(() => { draft.logo = ''; });
         case 'publish':       return publishSite();
         case 'reset-token':
           localStorage.removeItem('ghToken');
@@ -981,6 +954,7 @@
       try {
         const url = await fileToDataURL(t.files[0], 1200);
         if (t.dataset.action === 'photo') draft.photo = url;
+        if (t.dataset.action === 'logo') draft.logo = url;
         if (t.dataset.action === 'project-image') draft.projects[Number(t.dataset.i)].image = url;
         persist();
         renderTab();
