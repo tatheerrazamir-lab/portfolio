@@ -127,6 +127,9 @@
       color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
     .nav-item:hover{background:var(--bg);color:var(--text)}
     .nav-item.active{background:var(--text);color:#fff}
+    .side-tools{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--bg);border-radius:18px}
+    .side-label{font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .side-note{font-size:.8rem;color:var(--muted);line-height:1.5;margin-top:4px}
 
     .dash-main{overflow-y:auto;padding:40px 48px 80px}
     .dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
@@ -188,6 +191,7 @@
       .dash-nav{flex-direction:row;gap:6px}
       .nav-item{white-space:nowrap;padding:10px 14px}
       .dash-main{padding:28px 22px 60px}
+      .side-tools{display:none}
     }
     @media (max-width:760px){
       .grid2{grid-template-columns:1fr}
@@ -299,14 +303,21 @@
   <div class="dash" id="dash">
     <aside class="dash-side">
       <div class="dash-brand"><span class="dot"></span>Admin Panel</div>
-      <nav class="dash-nav">
+      <div class="dash-nav">
         <button class="nav-item active" data-tab="profile">Profile</button>
         <button class="nav-item" data-tab="about">About</button>
         <button class="nav-item" data-tab="stats">Stats</button>
         <button class="nav-item" data-tab="skills">Skills</button>
         <button class="nav-item" data-tab="projects">Projects</button>
         <button class="nav-item" data-tab="publish">Publish</button>
-      </nav>
+      </div>
+      <div class="side-tools">
+        <span class="side-label">Quick actions</span>
+        <button class="btn btn-sm btn-full" data-action="publish">Publish karein</button>
+        <button class="btn btn-outline btn-sm btn-full" data-action="save">Draft save</button>
+        <a class="btn btn-outline btn-sm btn-full" href="./" target="_blank" rel="noopener">Site dekhein</a>
+        <p class="side-note">Changes browser mein auto-save hote hain. Publish karne par hi GitHub par jaayenge.</p>
+      </div>
     </aside>
 
     <main class="dash-main">
@@ -336,77 +347,31 @@
        ========================================================== */
     /*CONTENT_START*/
     const CONTENT = {
-  "name": "Your Name",
-  "firstName": "Your",
-  "lastName": "Name",
-  "photo": "photo.png",
-  "available": "Available for freelance work",
-  "tagline": "A web developer who turns ideas into fast, clean and beautiful digital experiences.",
-  "email": "your.email@example.com",
-  "github": "https://github.com/tatheerrazamir-lab",
-  "linkedin": "https://linkedin.com/in/your-username",
-  "about": [
-    "I am a passionate web developer who loves building modern, responsive websites. I focus on clean code, smooth user experience and pixel-perfect design.",
-    "Write a short introduction about your journey, your education and the kind of projects you enjoy."
-  ],
-  "stats": [
-    {
-      "value": "10+",
-      "label": "Projects done"
-    },
-    {
-      "value": "2+",
-      "label": "Years learning"
-    },
-    {
-      "value": "100%",
-      "label": "Client focus"
-    }
-  ],
-  "skills": [
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "React",
-    "Responsive Design",
-    "Git & GitHub",
-    "Figma",
-    "UI/UX"
-  ],
-  "projects": [
-    {
-      "title": "Project One",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "HTML",
-        "CSS",
-        "JS"
+      "name": "Your Name",
+      "firstName": "Your",
+      "lastName": "Name",
+      "photo": "photo.png",
+      "available": "Available for freelance work",
+      "tagline": "A web developer who turns ideas into fast, clean and beautiful digital experiences.",
+      "email": "your.email@example.com",
+      "github": "https://github.com/tatheerrazamir-lab",
+      "linkedin": "https://linkedin.com/in/your-username",
+      "about": [
+        "I am a passionate web developer who loves building modern, responsive websites. I focus on clean code, smooth user experience and pixel-perfect design.",
+        "Write a short introduction about your journey, your education and the kind of projects you enjoy."
       ],
-      "link": "#",
-      "image": ""
-    },
-    {
-      "title": "Project Two",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "React",
-        "Tailwind"
+      "stats": [
+        { "value": "10+", "label": "Projects done" },
+        { "value": "2+", "label": "Years learning" },
+        { "value": "100%", "label": "Client focus" }
       ],
-      "link": "#",
-      "image": ""
-    },
-    {
-      "title": "Project Three",
-      "description": "A short description of what this project does and the problem it solves.",
-      "tags": [
-        "Landing Page",
-        "Responsive"
-      ],
-      "link": "#",
-      "image": ""
-    }
-  ]
-};
+      "skills": ["HTML5", "CSS3", "JavaScript", "React", "Responsive Design", "Git & GitHub", "Figma", "UI/UX"],
+      "projects": [
+        { "title": "Project One", "description": "A short description of what this project does and the problem it solves.", "tags": ["HTML", "CSS", "JS"], "link": "#", "image": "" },
+        { "title": "Project Two", "description": "A short description of what this project does and the problem it solves.", "tags": ["React", "Tailwind"], "link": "#", "image": "" },
+        { "title": "Project Three", "description": "A short description of what this project does and the problem it solves.", "tags": ["Landing Page", "Responsive"], "link": "#", "image": "" }
+      ]
+    };
     /*CONTENT_END*/
 
     // Dashboard ka password (ise zaroor badal dein)
