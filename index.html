@@ -122,6 +122,11 @@
     .contact .btn{background:#fff;color:var(--text);border-color:#fff}
     .contact .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
     .contact .btn-outline:hover{border-color:#fff}
+    .social-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+    .social-row:empty{display:none}
+    .social-link{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff;
+      transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+    .social-link:hover{background:#fff;color:var(--text);border-color:#fff;transform:translateY(-3px)}
     footer{text-align:center;padding:30px 8%;color:var(--muted);font-size:.88rem}
 
     .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -309,6 +314,7 @@
       <a id="githubLink" href="#" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
       <a id="linkedinLink" href="#" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
     </div>
+    <div class="social-row" id="socialRow"></div>
   </section>
 
   <footer>&copy; <span id="year"></span> <span id="footerName"></span>. All rights reserved.</footer>
@@ -370,6 +376,9 @@
       "email": "your.email@example.com",
       "github": "https://github.com/tatheerrazamir-lab",
       "linkedin": "https://linkedin.com/in/your-username",
+      "whatsapp": "",
+      "youtube": "",
+      "facebook": "",
       "about": [
         "I am a passionate web developer who loves building modern, responsive websites. I focus on clean code, smooth user experience and pixel-perfect design.",
         "Write a short introduction about your journey, your education and the kind of projects you enjoy."
@@ -464,6 +473,27 @@
       el('emailLink').href = 'mailto:' + d.email;
       el('githubLink').href = d.github;
       el('linkedinLink').href = d.linkedin;
+
+      const socials = [
+        { key: 'whatsapp', label: 'WhatsApp', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.4-4.2A9 9 0 1 1 7.6 19.6z"/><path d="M9 10.5c.3 1.6 1.6 3.4 3.5 4.2l1.3-1.3 2 .9-.5 1.6c-.3.6-1 .9-1.6.7-2.8-.9-5.4-3.5-6.2-6.2-.2-.6.1-1.3.7-1.6l1.6-.5.9 2z"/></svg>' },
+        { key: 'youtube', label: 'YouTube', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>' },
+        { key: 'facebook', label: 'Facebook', svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8h2.5V4.5H15A3.5 3.5 0 0 0 11.5 8v2.5H9V14h2.5v7H15v-7h2.5l.5-3.5h-3V8.5z"/></svg>' }
+      ];
+      const socialRow = el('socialRow');
+      socialRow.innerHTML = '';
+      socials.forEach(s => {
+        const url = d[s.key];
+        if (!url) return;
+        const a = document.createElement('a');
+        a.className = 'social-link';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.title = s.label;
+        a.setAttribute('aria-label', s.label);
+        a.innerHTML = s.svg;
+        socialRow.appendChild(a);
+      });
 
       el('aboutText').innerHTML = '';
       d.about.forEach(t => { const p = document.createElement('p'); p.textContent = t; el('aboutText').appendChild(p); });
@@ -596,6 +626,9 @@
             ${F('Email', 'email', d.email, { type: 'email' })}
             ${F('GitHub link', 'github', d.github)}
             ${F('LinkedIn link', 'linkedin', d.linkedin)}
+            ${F('WhatsApp link (https://wa.me/92XXXXXXXXXX)', 'whatsapp', d.whatsapp || '')}
+            ${F('YouTube channel link', 'youtube', d.youtube || '')}
+            ${F('Facebook link', 'facebook', d.facebook || '')}
           </div>
         </div>`;
       },
